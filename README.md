@@ -26,7 +26,7 @@ Then edit `.env.local`:
 ```env
 RESEND_API_KEY=your_resend_api_key_here
 RESEND_FROM_EMAIL=onboarding@resend.dev
-RESEND_TO_EMAIL=ioncore36@gmail.com
+RESEND_TO_EMAIL=your-email@example.com
 ```
 
 Get your Resend API key from: https://resend.com/api-keys
