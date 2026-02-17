@@ -1,76 +1,57 @@
 "use client";
 
-import React from "react";
+import React, { useState, useEffect } from "react";
+import Link from "next/link";
 
 export default function Navbar() {
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 50);
+    };
+
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-black/80 backdrop-blur-md border-b border-white/10">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
-        <div className="flex items-center justify-between h-20">
+    <nav
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        isScrolled
+          ? "bg-white/95 backdrop-blur-md border-b border-gray-200 shadow-sm"
+          : "bg-transparent"
+      }`}
+    >
+      <div className="max-w-[1200px] mx-auto px-6">
+        <div className="flex items-center justify-between h-14">
           {/* Logo */}
-          <div className="flex-shrink-0">
-            <h1 className="text-2xl font-bold text-white tracking-tight">
+          <Link href="/" className="flex-shrink-0">
+            <h1 className="text-lg font-semibold text-black tracking-wide">
               IonCore Energy
             </h1>
-          </div>
+          </Link>
 
           {/* Navigation Links */}
           <div className="hidden md:flex items-center space-x-8">
-            <a
-              href="#technology"
-              className="text-gray-300 hover:text-white transition-colors duration-200 relative group"
-            >
-              Technology
-              <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-white transition-all duration-200 group-hover:w-full"></span>
-            </a>
-            <a
-              href="#solutions"
-              className="text-gray-300 hover:text-white transition-colors duration-200 relative group"
-            >
-              Solutions
-              <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-white transition-all duration-200 group-hover:w-full"></span>
-            </a>
-            <a
-              href="#about"
-              className="text-gray-300 hover:text-white transition-colors duration-200 relative group"
+            <Link
+              href="/about"
+              className="text-gray-700 hover:text-[#047857] transition-colors duration-200 text-sm font-medium"
             >
               About
-              <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-white transition-all duration-200 group-hover:w-full"></span>
-            </a>
-            <a
-              href="#investors"
-              className="text-gray-300 hover:text-white transition-colors duration-200 relative group"
+            </Link>
+            <Link
+              href="/technology"
+              className="text-gray-700 hover:text-[#047857] transition-colors duration-200 text-sm font-medium"
             >
-              Investors
-              <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-white transition-all duration-200 group-hover:w-full"></span>
-            </a>
-            <a
-              href="#contact"
-              className="text-gray-300 hover:text-white transition-colors duration-200 relative group"
+              Research
+            </Link>
+            <Link
+              href="/contact"
+              className="text-gray-700 hover:text-[#047857] transition-colors duration-200 text-sm font-medium"
             >
               Contact
-              <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-white transition-all duration-200 group-hover:w-full"></span>
-            </a>
-          </div>
-
-          {/* Mobile Menu Button */}
-          <div className="md:hidden">
-            <button
-              className="text-gray-300 hover:text-white focus:outline-none"
-              aria-label="Menu"
-            >
-              <svg
-                className="h-6 w-6"
-                fill="none"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth="2"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-              >
-                <path d="M4 6h16M4 12h16M4 18h16"></path>
-              </svg>
-            </button>
+            </Link>
           </div>
         </div>
       </div>

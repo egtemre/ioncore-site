@@ -88,6 +88,21 @@ function Pin({
   );
 }
 
+function AtmosphereGlow() {
+  return (
+    <mesh scale={[1.15, 1.15, 1.15]}>
+      <sphereGeometry args={[1, 64, 64]} />
+      <meshBasicMaterial
+        color="#4db8ff"
+        transparent
+        opacity={0.12}
+        side={THREE.BackSide}
+        blending={THREE.AdditiveBlending}
+      />
+    </mesh>
+  );
+}
+
 function EarthScene({
   onStartZoom,
   markerPos,
@@ -99,11 +114,14 @@ function EarthScene({
 }) {
   const earthMap = useTexture("/textures/earth_day.jpg");
   const earthRef = useRef<THREE.Mesh>(null);
+  const glowRef = useRef<THREE.Mesh>(null);
 
   const rotationSpeed = useRef(0.08);
 
   useFrame((_, delta) => {
-    if (earthRef.current) earthRef.current.rotation.y += delta * rotationSpeed.current;
+    if (earthRef.current) {
+      earthRef.current.rotation.y += delta * rotationSpeed.current;
+    }
   });
 
   useEffect(() => {
@@ -116,11 +134,18 @@ function EarthScene({
   }, [onStartZoom]);
 
   return (
-    <mesh ref={earthRef}>
-      <sphereGeometry args={[1, 96, 96]} />
-      <meshStandardMaterial map={earthMap} />
-      <Pin position={markerPos} portalActive={portalActive} />
-    </mesh>
+    <group>
+      <mesh ref={earthRef}>
+        <sphereGeometry args={[1, 128, 128]} />
+        <meshStandardMaterial 
+          map={earthMap}
+          roughness={0.7}
+          metalness={0.1}
+        />
+        <Pin position={markerPos} portalActive={portalActive} />
+      </mesh>
+      <AtmosphereGlow />
+    </group>
   );
 }
 
@@ -204,11 +229,12 @@ export default function ThreeIntro({ onFinish }: { onFinish: () => void }) {
   };
 
   return (
-    <div className="fixed inset-0 z-50">
-      <Canvas camera={{ position: [0, 0, 3], fov: 45 }}>
-        <ambientLight intensity={0.5} />
-        <directionalLight position={[5, 3, 5]} intensity={1.2} />
-        <Stars radius={60} depth={25} count={2500} factor={3} fade />
+    <div className="fixed inset-0 z-50 bg-black">
+      <Canvas camera={{ position: [0, 0, 3], fov: 45 }} style={{ background: '#000000' }}>
+        <ambientLight intensity={0.3} />
+        <directionalLight position={[5, 3, 5]} intensity={1.8} color="#ffffff" />
+        <directionalLight position={[-3, -2, -5]} intensity={0.3} color="#4db8ff" />
+        <Stars radius={80} depth={50} count={4000} factor={4} fade speed={0.5} />
 
         <EarthScene
           onStartZoom={() => setZoom(true)}
